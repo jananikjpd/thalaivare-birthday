@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise 🤍</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- SCREEN 1: WELCOME -->
+    <section class="screen active" id="welcome">
+        <div class="welcome-content">
+            <p class="small-text">A little surprise for you...</p>
+            <h1>HAPPY BIRTHDAY</h1>
+            <h2>THALAIVAREEE !!!</h2>
+            <div class="heart">🤍</div>
+            <button class="arrow-btn"
+                onclick="showScreen('password')">➜</button>
+        </div>
+    </section>
+    <!-- SCREEN 2: PASSWORD -->
+    <section class="screen" id="password">
+        <div class="password-content">
+            <p class="small-text">Before entering...</p>
+            <h1>One Little Challenge!</h1>
+            <p>Enter your birthday password 🎂</p>
+
+            <div class="password-display" id="display">
+                ____
+            </div>
+            <div class="keypad">
+                <button onclick="pressKey('1')">1</button>
+                <button onclick="pressKey('2')">2</button>
+                <button onclick="pressKey('3')">3</button>
+
+                <button onclick="pressKey('4')">4</button>
+                <button onclick="pressKey('5')">5</button>
+                <button onclick="pressKey('6')">6</button>
+
+                <button onclick="pressKey('7')">7</button>
+                <button onclick="pressKey('8')">8</button>
+                <button onclick="pressKey('9')">9</button>
+
+                <button onclick="clearPassword()">⌫</button>
+                <button onclick="pressKey('0')">0</button>
+                <button onclick="checkPassword()">✓</button>
+            </div>
+
+            <p id="error"></p>
+        </div>
+    </section>
+
+
+    <!-- SCREEN 3: BALLOON SURPRISE -->
+    <section class="screen" id="balloons">
+
+        <div class="balloon-content">
+
+            <p class="small-text">Your birthday awards are here!</p>
+
+            <h1>BIRTHDAY SURPRISE</h1>
+
+            <p>Pop all four balloons 🎈</p>
+
+            <div class="balloon-area">
+
+                <div class="balloon-card">
+                    <div class="balloon-message">
+                        thalaivareee happy porandhanaalu!!!❤️
+                    </div>
+                    <button class="balloon"
+                        onclick="popBalloon(this)">🎈</button>
+                </div>
+
+                <div class="balloon-card">
+                    <div class="balloon-message">
+                        Idhe maari roast pannitaeee irungaaaa...😂
+                    </div>
+                    <button class="balloon"
+                        onclick="popBalloon(this)">🎈</button>
+                </div>
+
+                <div class="balloon-card">
+                    <div class="balloon-message">
+                        Be my best friend forever 👑
+                    </div>
+                    <button class="balloon"
+                        onclick="popBalloon(this)">🎈</button>
+                </div>
+
+                <div class="balloon-card">
+                    <div class="balloon-message">
+                        I hope all ur dreams come true, u get everything you heart wishes for Keep shining and achieving! 🤍
+                    </div>
+                    <button class="balloon"
+                        onclick="popBalloon(this)">🎈</button>
+                </div>
+
+            </div>
+
+            <p id="balloon-message">
+                Pop all four balloons!
+            </p>
+
+            <button id="final-arrow"
+                class="arrow-btn hidden"
+                onclick="showScreen('final')">➜</button>
+
+        </div>
+    </section>
+
+
+    <!-- SCREEN 4: FINAL BIRTHDAY WISH -->
+    <section class="screen" id="final">
+
+        <div class="final-content">
+
+            <div class="stars">✦ ✧ ✦ ✧ ✦</div>
+
+            <h1>HAPPY BIRTHDAY!</h1>
+
+            <h2>PAA 🤍</h2>
+
+            <p>
+                Porandhanaaluku marakama oru treat ah vachgudungaaa
+            </p>
+
+            <p>Have an amazing year ahead!</p>
+
+            <div class="heart">🤍</div>
+
+            <h3>Enjoy your day! 🎂</h3>
+
+        </div>
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

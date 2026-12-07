@@ -1,0 +1,269 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #101b33;
+    color: #f8f3e8;
+    min-height: 100vh;
+}
+
+/* COMMON SCREENS */
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 25px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    animation: fadeIn 0.7s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+h1 {
+    color: #d6bd87;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    margin: 15px 0;
+    letter-spacing: 2px;
+}
+
+h2 {
+    color: #f8f3e8;
+    font-size: clamp(1.3rem, 5vw, 2rem);
+}
+
+p {
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+.small-text {
+    color: #d6bd87;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+/* HEART */
+
+.heart {
+    font-size: 3rem;
+    margin: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+/* ARROW BUTTON */
+
+.arrow-btn {
+    background: #d6bd87;
+    color: #101b33;
+    border: none;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    font-size: 1.7rem;
+    cursor: pointer;
+    margin-top: 35px;
+    transition: transform 0.3s;
+}
+
+.arrow-btn:hover {
+    transform: scale(1.12);
+}
+
+/* PASSWORD SCREEN */
+
+.password-display {
+    border: 2px solid #d6bd87;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 25px auto;
+    width: 180px;
+    font-size: 2rem;
+    letter-spacing: 8px;
+    color: #d6bd87;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 65px);
+    gap: 12px;
+    justify-content: center;
+}
+
+.keypad button {
+    height: 55px;
+    border-radius: 12px;
+    border: 1px solid #d6bd87;
+    background: #1d2c4b;
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.keypad button:hover {
+    background: #d6bd87;
+    color: #101b33;
+}
+
+#error {
+    color: #ffb5b5;
+    min-height: 25px;
+}
+
+/* BALLOON SCREEN */
+
+.balloon-area {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 420px;
+    margin: 35px auto;
+}
+
+.balloon-card {
+    position: relative;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d6bd87;
+    border-radius: 18px;
+    background: #1d2c4b;
+    overflow: hidden;
+}
+
+.balloon-message {
+    position: absolute;
+    padding: 12px;
+    color: #d6bd87;
+    font-size: 1rem;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.balloon {
+    position: relative;
+    z-index: 2;
+    border: none;
+    background: transparent;
+    font-size: 4.5rem;
+    cursor: pointer;
+    animation: float 2s infinite ease-in-out;
+    transition: transform 0.4s, opacity 0.4s;
+}
+
+.balloon.popped {
+    transform: scale(1.8);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.balloon-card.revealed .balloon-message {
+    opacity: 1;
+}
+
+#balloon-message {
+    color: #d6bd87;
+    font-size: 1.1rem;
+    min-height: 35px;
+    margin: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* FINAL SCREEN */
+
+.final-content {
+    max-width: 550px;
+}
+
+.final-content p {
+    font-size: 1.1rem;
+    margin: 18px 0;
+}
+
+.stars {
+    color: #d6bd87;
+    font-size: 2rem;
+    animation: sparkle 2s infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 380px) {
+
+    .balloon-area {
+        gap: 12px;
+    }
+
+    .balloon-card {
+        min-height: 130px;
+    }
+
+    .balloon {
+        font-size: 3.5rem;
+    }
+
+    .balloon-message {
+        font-size: 0.85rem;
+    }
+}
