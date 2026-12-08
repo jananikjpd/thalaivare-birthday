@@ -1,8 +1,8 @@
 
 let password = "";
 
-// Change this to his actual birthday in DDMM format
-const correctPassword = "0912";
+// Birthday password in DDMM format
+const correctPassword = "0812";
 
 
 // SCREEN NAVIGATION
@@ -22,6 +22,7 @@ function showScreen(screenId) {
 function pressKey(number) {
 
     if (password.length < 4) {
+
         password += number;
 
         document.getElementById("display").textContent =
@@ -56,7 +57,7 @@ function checkPassword() {
 }
 
 
-// BALLOON POPPING
+// BALLOON POPPING WITH BURST EFFECT
 
 let poppedCount = 0;
 
@@ -69,12 +70,46 @@ function popBalloon(balloon) {
         return;
     }
 
-    // Pop only the selected balloon
+    // Create burst particles
+    for (let i = 0; i < 18; i++) {
+
+        const particle = document.createElement("span");
+
+        particle.classList.add("burst-particle");
+
+        // Random particle direction
+        const angle = Math.random() * Math.PI * 2;
+
+        const distance = 40 + Math.random() * 70;
+
+        const x = Math.cos(angle) * distance;
+
+        const y = Math.sin(angle) * distance;
+
+        particle.style.setProperty("--x", `${x}px`);
+
+        particle.style.setProperty("--y", `${y}px`);
+
+        // Add particle to balloon card
+        card.appendChild(particle);
+
+        // Remove particle after animation
+        setTimeout(() => {
+            particle.remove();
+        }, 700);
+    }
+
+    // Balloon popping animation
     balloon.classList.add("popped");
 
-    // Reveal its own message
-    card.classList.add("revealed");
+    // Reveal message after balloon pops
+    setTimeout(() => {
 
+        card.classList.add("revealed");
+
+    }, 250);
+
+    // Count popped balloons
     poppedCount++;
 
     // Show final arrow after all four balloons
