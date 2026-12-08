@@ -24,7 +24,6 @@
             <p class="small-text">Before entering...</p>
             <h1>One Little Challenge!</h1>
             <p>Enter your birthday password 🎂</p>
-
             <div class="password-display" id="display">
                 ____
             </div>
@@ -45,25 +44,17 @@
                 <button onclick="pressKey('0')">0</button>
                 <button onclick="checkPassword()">✓</button>
             </div>
-
             <p id="error"></p>
         </div>
     </section>
 
-
     <!-- SCREEN 3: BALLOON SURPRISE -->
     <section class="screen" id="balloons">
-
         <div class="balloon-content">
-
             <p class="small-text">Your birthday awards are here!</p>
-
             <h1>BIRTHDAY SURPRISE</h1>
-
             <p>Pop all four balloons 🎈</p>
-
             <div class="balloon-area">
-
                 <div class="balloon-card">
                     <div class="balloon-message">
                         thalaivareee happy porandhanaalu!!!❤️
@@ -71,7 +62,6 @@
                     <button class="balloon"
                         onclick="popBalloon(this)">🎈</button>
                 </div>
-
                 <div class="balloon-card">
                     <div class="balloon-message">
                         Idhe maari roast pannitaeee irungaaaa...😂
@@ -79,7 +69,6 @@
                     <button class="balloon"
                         onclick="popBalloon(this)">🎈</button>
                 </div>
-
                 <div class="balloon-card">
                     <div class="balloon-message">
                         Be my best friend forever 👑
@@ -87,7 +76,6 @@
                     <button class="balloon"
                         onclick="popBalloon(this)">🎈</button>
                 </div>
-
                 <div class="balloon-card">
                     <div class="balloon-message">
                         I hope all ur dreams come true, u get everything you heart wishes for Keep shining and achieving! 🤍
@@ -95,81 +83,59 @@
                     <button class="balloon"
                         onclick="popBalloon(this)">🎈</button>
                 </div>
-
             </div>
-
             <p id="balloon-message">
                 Pop all four balloons!
             </p>
-
             <button id="final-arrow"
                 class="arrow-btn hidden"
                 onclick="showScreen('final')">➜</button>
-
         </div>
     </section>
 
-
 <!-- SCREEN 4: GRAND BIRTHDAY FINALE -->
-
 <section class="screen" id="final">
-
     <div class="final-effects" id="final-effects"></div>
-
     <div class="grand-birthday-content">
-
         <p class="grand-small-text">
             ✨ TODAY IS ALL ABOUT YOU ✨
         </p>
-
         <div class="gold-stars">
             ✦ &nbsp; ✧ &nbsp; ✦ &nbsp; ✧ &nbsp; ✦
         </div>
-
         <div class="birthday-cake">
             🎂
         </div>
-
         <h1 class="grand-title">
             HAPPY<br>
             BIRTHDAY
         </h1>
-
         <h2 class="grand-name">
             THALAIVAREEEE PAA 🤍
         </h2>
-
         <div class="gold-divider"></div>
-
         <p class="grand-wish">
             Porandhanaaluku marakama
             oru treat ah vachudungaaa!!! 😂
         </p>
-
         <p class="grand-wish">
             Have an amazing year ahead!
             May all your dreams come true
             and may you keep shining and achieving! ✨
         </p>
-
         <div class="birthday-badge">
             👑 BIRTHDAY LEGEND 👑
         </div>
-
         <p class="grand-footer">
             Keep smiling. Keep roasting.
             Keep being YOU! 🤍
         </p>
-
         <button class="celebrate-btn"
             onclick="launchConfetti()">
             LET'S CELEBRATE! 🎉
         </button>
-
     </div>
-
 </section>
-
-
+    <script src="script.js"></script>
 </body>
 </html>
