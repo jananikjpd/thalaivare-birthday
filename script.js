@@ -2,7 +2,7 @@
 let password = "";
 
 // Birthday password in DDMM format
-const correctPassword = "0812";
+const correctPassword = "0912";
 
 
 // SCREEN NAVIGATION
