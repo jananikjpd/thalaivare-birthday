@@ -126,3 +126,30 @@ function popBalloon(balloon) {
         document.getElementById("final-arrow").classList.remove("hidden");
     }
 }
+
+function launchConfetti() {
+
+    const effects = document.getElementById("final-effects");
+
+    for (let i = 0; i < 100; i++) {
+
+        const confetti = document.createElement("span");
+
+        confetti.classList.add("final-confetti");
+
+        confetti.style.left = Math.random() * 100 + "%";
+
+        confetti.style.animationDuration =
+            (2 + Math.random() * 4) + "s";
+
+        confetti.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        effects.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 7000);
+    }
+}
+
