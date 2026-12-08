@@ -151,7 +151,9 @@ p {
     font-size: 1rem;
     font-weight: bold;
     opacity: 0;
-    transition: opacity 0.5s ease;
+    transform: scale(0.6);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 1;
 }
 
 .balloon {
@@ -162,18 +164,80 @@ p {
     font-size: 4.5rem;
     cursor: pointer;
     animation: float 2s infinite ease-in-out;
-    transition: transform 0.4s, opacity 0.4s;
 }
 
+/* BALLOON POP */
+
 .balloon.popped {
-    transform: scale(1.8);
-    opacity: 0;
+    animation: popBalloon 0.4s ease-out forwards !important;
     pointer-events: none;
 }
 
+@keyframes popBalloon {
+
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    40% {
+        transform: scale(1.6);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+/* BURST PARTICLES */
+
+.burst-particle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    background: #d6bd87;
+    animation: burst 0.8s ease-out forwards;
+}
+
+.burst-particle:nth-child(even) {
+    background: #ffffff;
+}
+
+.burst-particle:nth-child(3n) {
+    background: #f5c6dc;
+}
+
+@keyframes burst {
+
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(
+            calc(-50% + var(--x)),
+            calc(-50% + var(--y))
+        ) scale(0);
+        opacity: 0;
+    }
+}
+
+/* MESSAGE REVEAL */
+
 .balloon-card.revealed .balloon-message {
     opacity: 1;
+    transform: scale(1);
 }
+
+/* BOTTOM MESSAGE */
 
 #balloon-message {
     color: #d6bd87;
@@ -206,6 +270,7 @@ p {
 /* ANIMATIONS */
 
 @keyframes fadeIn {
+
     from {
         opacity: 0;
         transform: translateY(15px);
@@ -218,6 +283,7 @@ p {
 }
 
 @keyframes float {
+
     0%, 100% {
         transform: translateY(0);
     }
@@ -228,6 +294,7 @@ p {
 }
 
 @keyframes heartbeat {
+
     0%, 100% {
         transform: scale(1);
     }
@@ -238,6 +305,7 @@ p {
 }
 
 @keyframes sparkle {
+
     0%, 100% {
         opacity: 0.5;
     }
@@ -267,78 +335,3 @@ p {
         font-size: 0.85rem;
     }
 }
-
-/* Balloon burst animation */
-
-.balloon-card {
-    position: relative;
-    overflow: hidden;
-}
-
-.balloon {
-    transform-origin: center;
-    transition: transform 0.35s ease, opacity 0.35s ease;
-}
-
-.balloon.popped {
-    transform: scale(1.7);
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* Burst particles */
-
-.burst-particle {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 5;
-
-    background: #d6bd87;
-
-    animation: burst 0.7s ease-out forwards;
-}
-
-.burst-particle:nth-child(even) {
-    background: #ffffff;
-}
-
-.burst-particle:nth-child(3n) {
-    background: #f5c6dc;
-}
-
-@keyframes burst {
-    0% {
-        transform: translate(-50%, -50%) scale(1);
-        opacity: 1;
-    }
-
-    100% {
-        transform:
-            translate(
-                calc(-50% + var(--x)),
-                calc(-50% + var(--y))
-            )
-            scale(0);
-
-        opacity: 0;
-    }
-}
-
-/* Message reveal */
-
-.balloon-message {
-    opacity: 0;
-    transform: scale(0.8);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.balloon-card.revealed .balloon-message {
-    opacity: 1;
-    transform: scale(1);
-}
-
