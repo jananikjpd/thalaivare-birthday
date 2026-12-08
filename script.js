@@ -57,7 +57,7 @@ function checkPassword() {
 }
 
 
-// BALLOON POPPING WITH BURST EFFECT
+// BALLOON POPPING EFFECT
 
 let poppedCount = 0;
 
@@ -65,54 +65,59 @@ function popBalloon(balloon) {
 
     const card = balloon.parentElement;
 
-    // Prevent clicking the same balloon twice
-    if (card.classList.contains("revealed")) {
+    // Prevent multiple clicks
+    if (card.classList.contains("popping") ||
+        card.classList.contains("revealed")) {
         return;
     }
 
+    card.classList.add("popping");
+
     // Create burst particles
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 30; i++) {
 
         const particle = document.createElement("span");
 
         particle.classList.add("burst-particle");
 
-        // Random particle direction
+        // Random direction
         const angle = Math.random() * Math.PI * 2;
 
-        const distance = 40 + Math.random() * 70;
+        const distance = 50 + Math.random() * 100;
 
         const x = Math.cos(angle) * distance;
 
         const y = Math.sin(angle) * distance;
 
-        particle.style.setProperty("--x", `${x}px`);
+        particle.style.setProperty("--x", x + "px");
 
-        particle.style.setProperty("--y", `${y}px`);
+        particle.style.setProperty("--y", y + "px");
 
-        // Add particle to balloon card
+        // Add particle to card
         card.appendChild(particle);
 
         // Remove particle after animation
         setTimeout(() => {
             particle.remove();
-        }, 700);
+        }, 800);
     }
 
-    // Balloon popping animation
+    // Pop balloon
     balloon.classList.add("popped");
 
-    // Reveal message after balloon pops
+    // Reveal message after balloon disappears
     setTimeout(() => {
 
         card.classList.add("revealed");
 
-    }, 250);
+        card.classList.remove("popping");
+
+    }, 450);
 
     // Count popped balloons
     poppedCount++;
 
-    // Show final arrow after all four balloons
+    // Unlock final arrow after all four balloons
     if (poppedCount === 4) {
 
         document.getElementById("balloon-message").textContent =
